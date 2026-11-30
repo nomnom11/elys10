@@ -178,6 +178,15 @@ nav.mainnav a:hover{color:var(--text);background:var(--panel2)}
 .hero p.lede{font-size:18px;color:var(--muted);max-width:520px}
 .hero p.lede strong{color:var(--text);font-weight:600}
 .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.token-panel{margin-top:30px;background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius);padding:20px 22px;max-width:580px}
+.tp-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.ca-row{margin-top:14px;display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ca-addr{font-family:"JetBrains Mono",monospace;font-size:13px;word-break:break-all}
+.ca-copy{flex:none;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;border:1px solid rgba(0,229,204,.45);background:var(--cyan-dim);color:var(--cyan);border-radius:8px;padding:8px 14px;min-height:40px}
+.ca-copy:hover{background:rgba(0,229,204,.22)}
+.tk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.tk-v{font-size:20px;font-weight:800;margin-top:5px;font-family:"JetBrains Mono",monospace;letter-spacing:-.01em;white-space:nowrap}
+.tp-sub{color:var(--muted);font-size:13px;margin-top:14px}
 .epoch-card{
   background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius);
   padding:26px 26px 22px;
@@ -463,6 +472,9 @@ footer{padding:64px 0 40px;background:var(--bg2)}
   .constituent{gap:8px}
   .detail-grid{grid-template-columns:repeat(2,1fr)}
   .epoch-pot .amount{font-size:42px}
+  .tk-v{font-size:15px}
+  .tk-stats{gap:10px}
+  .token-panel{padding:16px}
   .slice-row .usd{display:none}
   .tax-bar{grid-template-columns:118px 1fr 52px;font-size:13px}
   table.ten th,table.ten td{padding:12px 8px}
@@ -496,24 +508,42 @@ footer{padding:64px 0 40px;background:var(--bg2)}
   <div class="hero">
     <div class="wrap hero-in">
       <div>
-        <div class="label"><span class="live-dot"></span><span class="cy">Live</span>&nbsp; on Elysium Network</div>
+        <div class="label"><span class="live-dot"></span><span class="cy">LIVE</span>&nbsp; on Montra · Elysium Network</div>
         <h1>Hold one token.<br>Get paid <em class="acc">in</em> <em class="acc">ten</em>.</h1>
         <p class="lede">Every trade of <strong>$ELYS10</strong> pays a 3% tax. Four fifths of it buys the ten deepest tokens on the chain, and those tokens land in holders' wallets when the epoch closes.</p>
         <div class="hero-btns">
-          <a class="btn btn-cyan" href="#calc">Calculate your dividend</a>
+          <a class="btn btn-cyan" href="https://montramarkets.xyz/token/0xa72442d9c54b5911a5548e78d55b33859d9aabbc" target="_blank" rel="noopener">Trade on Montra</a>
+          <a class="btn btn-ghost" href="#calc">Calculate your dividend</a>
           <a class="btn btn-ghost" href="#ten">See the ten</a>
           <a class="btn btn-ghost" href="#docs">Read the docs</a>
+        </div>
+        <div class="token-panel" aria-label="$ELYS10 token details">
+          <div class="tp-head">
+            <span class="label">Elysium10 Index · <span class="cy">$ELYS10</span></span>
+            <span class="label" id="tkNote">Launch snapshot · 1 Dec 2026</span>
+          </div>
+          <div class="ca-row">
+            <span class="ca-addr" id="caAddr">0xa72442d9c54b5911a5548e78d55b33859d9aabbc</span>
+            <button class="ca-copy" id="copyCaBtn" type="button">Copy</button>
+          </div>
+          <div class="copy-ok" id="caCopyOk">Contract address copied.</div>
+          <div class="tk-stats">
+            <div><div class="label">Price</div><div class="tk-v" id="tkPrice">$0.0000028074</div></div>
+            <div><div class="label">Market cap</div><div class="tk-v" id="tkMcap">$2,807.41</div></div>
+            <div><div class="label">Holders</div><div class="tk-v" id="tkHolders">1</div></div>
+          </div>
+          <p class="tp-sub">Supply 1,000,000,000 · Pair HYPE · Launched 1 Dec 2026 on Montra Markets. Price, market cap and holders are read live from Montra and refresh every five minutes.</p>
         </div>
       </div>
       <div class="epoch-card" aria-label="Current epoch status">
         <div class="top">
-          <span class="label" id="epochLabel">Epoch 0 · Waiting for launch</span>
-          <span class="label" id="epochLiveTag" hidden><span class="live-dot"></span>Live</span>
+          <span class="label" id="epochLabel">Epoch 0 · Open</span>
+          <span class="label" id="epochLiveTag"><span class="live-dot"></span>Live</span>
         </div>
         <div class="epoch-pot">
           <div class="label">In the pot for the first close</div>
           <div class="amount" id="potAmt">$0.00</div>
-          <div class="sub" id="potSub">The first epoch starts when $ELYS10 launches. The pot starts at $0 and grows only from the trade tax.</div>
+          <div class="sub" id="potSub">Epoch 0 is open and the pot is $0. Until the distributor contract is live, the 3% trade tax is paid to the creator wallet — nothing has entered the pot yet.</div>
         </div>
         <div class="epoch-rows">
           <div class="epoch-row">
@@ -541,7 +571,7 @@ footer{padding:64px 0 40px;background:var(--bg2)}
         <div class="countdown">
           <div>
             <span class="label" id="cdLabel">Next check</span>
-            <div id="cdNote" style="color:var(--muted);font-size:13px;margin-top:4px">The crank starts checking once the token is live.</div>
+            <div id="cdNote" style="color:var(--muted);font-size:13px;margin-top:4px">Settlement checks start once the distributor contract is live.</div>
           </div>
           <span class="cd" id="countdown">—</span>
         </div>
@@ -586,7 +616,7 @@ footer{padding:64px 0 40px;background:var(--bg2)}
       <div class="sec-head">
         <div class="label">The index, <span class="cy">so far</span></div>
         <h2>Nothing settled — <em class="acc">yet</em>.</h2>
-        <p>Read from Elysium Network, refreshed every five minutes. Epoch 0 is the first epoch: it opens when $ELYS10 launches, and nothing is paid out until it closes.</p>
+        <p>Read from Elysium Network, refreshed every five minutes. Epoch 0 opened at launch on 1 Dec 2026. The pot is $0 and no epoch has settled — settlement begins once the distributor contract is live, and nothing is paid out until the first close.</p>
       </div>
       <div class="stats">
         <div class="stat">
@@ -643,7 +673,7 @@ footer{padding:64px 0 40px;background:var(--bg2)}
       <div class="sec-head">
         <div class="label">The <span class="cy">calculator</span></div>
         <h2 id="calcTitle">What the first close <em class="acc">would pay</em> you.</h2>
-        <p id="calcIntro">Nothing has settled yet, so every figure below is $0. Once epochs are settling, the calculator splits the last epoch's payout pro-rata across eligible supply and applies it to your holding, at today's Montra prices.</p>
+        <p id="calcIntro">Nothing has settled yet, so the payout figures below are $0. Once epochs are settling, the calculator splits the last epoch's payout pro-rata across eligible supply and applies it to your holding, at today's Montra prices.</p>
       </div>
       <div class="calc-card">
         <div class="you-hold">
@@ -722,6 +752,7 @@ footer{padding:64px 0 40px;background:var(--bg2)}
             <p>ELYS10 holds nothing and promises nothing. There is <strong>no treasury and no team allocation</strong>. Instead, the token runs one loop, forever, in the open:</p>
             <p>Trades of ELYS10 pay a tax, collected in <strong>HYPE</strong>. During one epoch the tax simply accumulates. At the close, the ten largest tokens on the chain are ranked, the accumulated HYPE buys them in equal parts, and the tokens are distributed pro-rata to holders — <strong>ranking, buying and distribution in a single settlement transaction</strong>.</p>
             <p><strong>Nothing to claim.</strong> Rewards are airdropped to your wallet by the distributor contract. There is no claim button, no staking contract, and no lock-up — if your balance qualifies at the snapshot block, the tokens arrive on their own.</p>
+            <p><strong>Launch status: done — 1 December 2026.</strong> $ELYS10 is live on Montra Markets (on-chain name: Elysium10 Index), paired with HYPE. Epoch 0 is open. The distributor contract is not deployed yet, so no epoch has settled and the pot is $0.</p>
           </article>
 
           <article class="doc-sec" id="doc-02">
@@ -735,6 +766,7 @@ footer{padding:64px 0 40px;background:var(--bg2)}
               <div class="tax-bar"><span><strong style="color:var(--text)">Total</strong></span><span class="bar"><i style="width:100%"></i></span><span class="v"><strong>3.00%</strong></span></div>
             </div>
             <p><strong>80% of every tax dollar is holder money.</strong> The 2.40% dividend slice is the only part that ever buys the ten; the 0.60% protocol slice (0.42% + 0.18%) never touches the index.</p>
+            <p><strong>Where the fee goes today.</strong> The split above is the distributor's design, and it takes effect when the distributor contract is deployed. That contract does not exist yet. Until it does, the 3% trade tax is collected by the creator wallet — on Montra the fee is configured as 2.6% creator / 0.5% LP / 0.4% protocol, and the token's fee recipient is the creator wallet, <code>0x9a7caf5012095d9961d0328dfa8e417354ab69f2</code>. So for now the fee accrues there: no pot fills and nothing is distributed until the distributor is live and the fee is handed over to it.</p>
           </article>
 
           <article class="doc-sec" id="doc-03">
@@ -943,7 +975,7 @@ footer{padding:64px 0 40px;background:var(--bg2)}
       <span>ELYS10 · Elysium Network</span>
       <span>2026 · V1.0</span>
     </div>
-    <p class="model-line">Pre-launch preview — the pot is $0 until $ELYS10 launches; figures go live automatically once the token is live.</p>
+    <p class="model-line">$ELYS10 launched on Montra on 1 Dec 2026. The pot stays $0 until the distributor contract is live; epoch figures go live automatically once it is.</p>
   </div>
 </footer>
 
@@ -1141,16 +1173,20 @@ var TOKENS = [
    pick the live figures up automatically on the next check (page load, then
    every five minutes).
 
-   Until then the placeholders are empty, there is no contract to read, and
-   the layer resolves to the honest pre-launch state: Epoch 0, pot $0. */
+   The token itself launched on Montra on 1 Dec 2026, so Epoch 0 is open —
+   but the distributor placeholders are still empty, there is no contract to
+   read, and the layer resolves to the honest launched state: Epoch 0 open,
+   pot $0, nothing settled. The 3% tax is collected by the creator wallet
+   until the distributor exists. */
 var ELYS10_DATA_CONFIG = {
-  distributorAddress: "",  /* TODO at launch: $ELYS10 distributor contract address */
-  rpcUrl: "",              /* TODO at launch: Elysium Network RPC endpoint */
-  chainId: null            /* TODO at launch: Elysium Network chain id */
+  distributorAddress: "",  /* TODO: $ELYS10 distributor contract address — not deployed yet; never invent one */
+  rpcUrl: "",              /* TODO: Elysium Network RPC endpoint */
+  chainId: null            /* TODO: Elysium Network chain id */
 };
 
 var PRELAUNCH_STATE = {
-  live: false,
+  live: false,           /* settlement engine (distributor contract) live? */
+  launched: true,        /* $ELYS10 launched on Montra, 1 Dec 2026 */
   epoch: 0,
   pot: 0,                /* USD of tax accrued in the open epoch */
   typicalClose: 0,       /* USD a settled epoch usually pays out */
@@ -1159,7 +1195,7 @@ var PRELAUNCH_STATE = {
   lastEpoch: null,       /* USD paid at the last close; null = none yet */
   eligibleSupply: null,  /* ELYS10 eligible at the last snapshot; null = unknown */
   lastEpochPayout: 0,    /* total USD the last close paid out (calculator input) */
-  elysPrice: null        /* USD price of ELYS10; null until the token trades */
+  elysPrice: 0.0000028074 /* USD price of ELYS10 — verified launch price; the live Montra read replaces it */
 };
 var epochState = PRELAUNCH_STATE;
 
@@ -1401,12 +1437,14 @@ function pad(n){return (n<10?"0":"")+n;}
 function moneyInt(n){ return "$"+commas(Math.round(n)); }
 function renderEpoch(){
   var s=epochState;
-  document.getElementById("epochLabel").textContent=s.live?("Epoch "+s.epoch+" · Accruing"):"Epoch 0 · Waiting for launch";
-  document.getElementById("epochLiveTag").hidden=!s.live;
+  document.getElementById("epochLabel").textContent=s.live?("Epoch "+s.epoch+" · Accruing"):(s.launched?"Epoch 0 · Open":"Epoch 0 · Waiting for launch");
+  document.getElementById("epochLiveTag").hidden=!(s.live||s.launched);
   potEl.textContent=fmtUSD(s.pot||0);
   document.getElementById("potSub").textContent=s.live
     ?"Accruing since the epoch opened — watch it rise. Buys the ten at the close, split evenly."
-    :"The first epoch starts when $ELYS10 launches. The pot starts at $0 and grows only from the trade tax.";
+    :(s.launched
+      ?"Epoch 0 is open and the pot is $0. Until the distributor contract is live, the 3% trade tax is paid to the creator wallet — nothing has entered the pot yet."
+      :"The first epoch starts when $ELYS10 launches. The pot starts at $0 and grows only from the trade tax.");
   document.getElementById("typicalCloseVal").textContent=s.typicalClose?moneyInt(s.typicalClose):"—";
   document.getElementById("epochSettledVal").textContent=s.epochsSettled;
   document.getElementById("epochSettledSub").textContent=s.epochsSettled>0
@@ -1418,12 +1456,13 @@ function renderEpoch(){
   document.getElementById("statEligible").textContent=(s.eligibleSupply==null)?"—":(s.eligibleSupply/1000000000*100).toFixed(1)+"%";
   document.getElementById("cdLabel").textContent=s.live?"Next check in":"Next check";
   document.getElementById("cdNote").style.display=s.live?"none":"";
+  document.getElementById("cdNote").textContent=s.launched?"Settlement checks start once the distributor contract is live.":"The crank starts checking once the token is live.";
   document.getElementById("calcTitle").innerHTML=s.live
     ?'What the last close <em class="acc">paid</em> you.'
     :'What the first close <em class="acc">would pay</em> you.';
   document.getElementById("calcIntro").textContent=s.live
     ?"Splits the last epoch's payout pro-rata across eligible supply and applies it to your holding, at today's Montra prices."
-    :"Nothing has settled yet, so every figure below is $0. Once epochs are settling, the calculator splits the last epoch's payout pro-rata across eligible supply and applies it to your holding, at today's Montra prices.";
+    :"Nothing has settled yet, so the payout figures below are $0. Once epochs are settling, the calculator splits the last epoch's payout pro-rata across eligible supply and applies it to your holding, at today's Montra prices.";
   document.getElementById("outPaidLabel").textContent=s.live?"Paid last epoch":"Paid at the first close";
   document.getElementById("calcFoot").textContent=s.live
     ?"Based on the last settled epoch, at today's prices — a record of the last close, not a promise about the next one."
@@ -2066,6 +2105,37 @@ if("IntersectionObserver" in window){
   document.querySelectorAll(".doc-sec").forEach(function(s){spy.observe(s);});
 }
 
+/* ---------- $ELYS10 live figures from Montra Markets, every 5 minutes ----------
+   Price, market cap and holders are read from the Montra API by contract
+   address. If the API cannot be reached, the panel keeps the verified
+   launch figures (1 Dec 2026) and says so. */
+var ELYS10_CA="0xa72442d9c54b5911a5548e78d55b33859d9aabbc";
+var ELYS10_LAUNCH={price:0.0000028074,mcap:2807.41,holders:1};
+var elys10Tok={price:ELYS10_LAUNCH.price,mcap:ELYS10_LAUNCH.mcap,holders:ELYS10_LAUNCH.holders,live:false};
+function renderElys10(){
+  document.getElementById("tkPrice").textContent=fmtPrice(elys10Tok.price);
+  document.getElementById("tkMcap").textContent=fmtUSD(elys10Tok.mcap);
+  document.getElementById("tkHolders").textContent=commas(elys10Tok.holders);
+  document.getElementById("tkNote").textContent=elys10Tok.live?"Live · Montra Markets":"Launch snapshot · 1 Dec 2026";
+  epochState.elysPrice=elys10Tok.price;
+}
+function fetchElys10(){
+  fetch("https://api.montramarkets.xyz/api/tokens/"+ELYS10_CA,{cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("bad response"); return r.json(); })
+    .then(function(d){
+      var p=+d.priceUsd, m=+d.marketCapUsd, h=+d.holders;
+      if(!(p>0)||!(m>0)||!isFinite(h)) throw new Error("bad data");
+      elys10Tok={price:p,mcap:m,holders:h,live:true};
+      renderElys10(); renderCalc();
+    })
+    .catch(function(){ /* keep the verified launch figures */ });
+}
+document.getElementById("copyCaBtn").addEventListener("click",function(){
+  copyText(ELYS10_CA);
+  var ok=document.getElementById("caCopyOk");
+  if(ok) ok.classList.add("show");
+});
+
 /* ---------- live prices from Montra Markets, every 5 minutes ---------- */
 var lastFetchOk=0;
 var refreshNoteEl=document.getElementById("refreshNote");
@@ -2105,7 +2175,10 @@ renderTen();
 renderCalc();
 refreshNote();
 refreshEpoch();
+renderElys10();
+fetchElys10();
 fetchTokens();
+setInterval(fetchElys10,5*60*1000);
 setInterval(fetchTokens,5*60*1000);
 setInterval(refreshEpoch,5*60*1000);
 setInterval(refreshNote,5000);
