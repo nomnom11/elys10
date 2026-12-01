@@ -512,7 +512,6 @@ footer{padding:64px 0 40px;background:var(--bg2)}
         <h1>Hold one token.<br>Get paid <em class="acc">in</em> <em class="acc">ten</em>.</h1>
         <p class="lede">Every trade of <strong>$ELYS10</strong> pays a 3% tax. Four fifths of it buys the ten deepest tokens on the chain, and those tokens land in holders' wallets when the epoch closes.</p>
         <div class="hero-btns">
-          <a class="btn btn-cyan" href="https://montramarkets.xyz/token/0xa72442d9c54b5911a5548e78d55b33859d9aabbc" target="_blank" rel="noopener">Trade on Montra</a>
           <a class="btn btn-ghost" href="#calc">Calculate your dividend</a>
           <a class="btn btn-ghost" href="#ten">See the ten</a>
           <a class="btn btn-ghost" href="#docs">Read the docs</a>
@@ -522,11 +521,6 @@ footer{padding:64px 0 40px;background:var(--bg2)}
             <span class="label">Elysium10 Index · <span class="cy">$ELYS10</span></span>
             <span class="label" id="tkNote">Launch snapshot · 1 Dec 2026</span>
           </div>
-          <div class="ca-row">
-            <span class="ca-addr" id="caAddr">0xa72442d9c54b5911a5548e78d55b33859d9aabbc</span>
-            <button class="ca-copy" id="copyCaBtn" type="button">Copy</button>
-          </div>
-          <div class="copy-ok" id="caCopyOk">Contract address copied.</div>
           <div class="tk-stats">
             <div><div class="label">Price</div><div class="tk-v" id="tkPrice">$0.0000028074</div></div>
             <div><div class="label">Market cap</div><div class="tk-v" id="tkMcap">$2,807.41</div></div>
@@ -2130,11 +2124,6 @@ function fetchElys10(){
     })
     .catch(function(){ /* keep the verified launch figures */ });
 }
-document.getElementById("copyCaBtn").addEventListener("click",function(){
-  copyText(ELYS10_CA);
-  var ok=document.getElementById("caCopyOk");
-  if(ok) ok.classList.add("show");
-});
 
 /* ---------- live prices from Montra Markets, every 5 minutes ---------- */
 var lastFetchOk=0;
