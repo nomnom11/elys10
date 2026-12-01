@@ -516,18 +516,6 @@ footer{padding:64px 0 40px;background:var(--bg2)}
           <a class="btn btn-ghost" href="#ten">See the ten</a>
           <a class="btn btn-ghost" href="#docs">Read the docs</a>
         </div>
-        <div class="token-panel" aria-label="$ELYS10 token details">
-          <div class="tp-head">
-            <span class="label">Elysium10 Index · <span class="cy">$ELYS10</span></span>
-            <span class="label" id="tkNote">Launch snapshot · 1 Dec 2026</span>
-          </div>
-          <div class="tk-stats">
-            <div><div class="label">Price</div><div class="tk-v" id="tkPrice">$0.0000028074</div></div>
-            <div><div class="label">Market cap</div><div class="tk-v" id="tkMcap">$2,807.41</div></div>
-            <div><div class="label">Holders</div><div class="tk-v" id="tkHolders">1</div></div>
-          </div>
-          <p class="tp-sub">Supply 1,000,000,000 · Pair HYPE · Launched 1 Dec 2026 on Montra Markets. Price, market cap and holders show the verified launch snapshot — live refresh paused for now.</p>
-        </div>
       </div>
       <div class="epoch-card" aria-label="Current epoch status">
         <div class="top">
@@ -2102,10 +2090,6 @@ if("IntersectionObserver" in window){
 var ELYS10_LAUNCH={price:0.0000028074,mcap:2807.41,holders:1};
 var elys10Tok={price:ELYS10_LAUNCH.price,mcap:ELYS10_LAUNCH.mcap,holders:ELYS10_LAUNCH.holders,live:false};
 function renderElys10(){
-  document.getElementById("tkPrice").textContent=fmtPrice(elys10Tok.price);
-  document.getElementById("tkMcap").textContent=fmtUSD(elys10Tok.mcap);
-  document.getElementById("tkHolders").textContent=commas(elys10Tok.holders);
-  document.getElementById("tkNote").textContent=elys10Tok.live?"Live · Montra Markets":"Launch snapshot · 1 Dec 2026";
   epochState.elysPrice=elys10Tok.price;
 }
 
